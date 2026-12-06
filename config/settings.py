@@ -37,6 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'apps.authentication',
+    'apps.ledger',
+    'apps.checkout',
 ]
 
 MIDDLEWARE = [
@@ -54,7 +57,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -125,3 +128,16 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# 1. Le indica a Django que reemplace el User por defecto con nuestro modelo propio
+AUTH_USER_MODEL = 'authentication.CustomUser'
+
+# 2. A dónde redirigir a un usuario no autenticado cuando intenta entrar a una vista con @login_required
+LOGIN_URL = 'authentication:login'
+
+# 3. A dónde redirigir al usuario automáticamente una vez que inicia sesión con éxito
+LOGIN_REDIRECT_URL = 'ledger:dashboard'
+
+# 4. A dónde enviarlo tras cerrar sesión
+LOGOUT_REDIRECT_URL = 'authentication:login'
