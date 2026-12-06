@@ -1,7 +1,7 @@
 import uuid
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-
+from decimal import Decimal
 
 class CustomUser(AbstractUser):
     class Tipo(models.TextChoices):
