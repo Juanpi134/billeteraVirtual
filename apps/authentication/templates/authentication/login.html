@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+ {% block title %}Iniciar Sesión - TuBilletera{% endblock %} 
+ {% block content %} 
+ <div class="row justify-content-center"> 
+    <div class="col-md-5"> 
+        <div class="card shadow-sm border-0 rounded-3 p-4"> 
+            <h3 class="fw-bold text-center mb-4">Ingresar a tu Cuenta</h3> 
+            <form method="post" novalidate> {% csrf_token %} <div class="mb-3"> 
+                <label class="form-label">{{ form.username.label }}
+                </label> {{ form.username }} 
+                {% if form.username.errors %}
+                <div class="text-danger small">{{ form.username.errors.0 }}
+
+                </div>{% endif %} 
+            </div> <div class="mb-4">
+                 <label class="form-label">
+                    {{ form.password.label }}</label>
+                     {{ form.password }} {% if form.password.errors %}
+                     <div class="text-danger small">
+                        {{ form.password.errors.0 }}
+
+                     </div>{% endif %} </div> <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Iniciar Sesión</button> 
+                    </form> <div class="text-center mt-3"> 
+                        <span class="text-muted">¿No tienes cuenta?</span> 
+                        <a href="{% url 'authentication:registro' %}" class="text-decoration-none">Regístrate aquí</a> 
+                    </div>
+                 </div> 
+                </div> 
+            </div> 
+            {% endblock %}
